@@ -33,7 +33,7 @@
             guard position < N else { return nil }
             let index = reverse ? N - 1 - position : position
             position += 1
-            return vector[index]
+            return vector.components[index]
         }
     }
 

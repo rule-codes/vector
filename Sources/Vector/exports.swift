@@ -1,3 +1,5 @@
+@_exported public import Ordinal
+
 #if Shear
     @_exported public import Shear
 #endif

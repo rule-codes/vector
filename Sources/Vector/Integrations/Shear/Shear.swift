@@ -10,12 +10,12 @@
         @inlinable
         public func applied(to vector: Vector<N, Scalar>) throws(Vector<N, Scalar>.Error) -> Vector<N, Scalar> {
             for index in 0..<N {
-                guard vector[index].isFinite else { throw .nonfinite }
+                guard vector.components[index].isFinite else { throw .nonfinite }
             }
             var result = vector
-            let value = vector[target.underlying] + factor.value * vector[source.underlying]
+            let value = vector[target.ordinal] + factor.value * vector[source.ordinal]
             guard value.isFinite else { throw .nonfinite }
-            result[target.underlying] = value
+            result[target.ordinal] = value
             return result
         }
     }

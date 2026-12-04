@@ -4,6 +4,7 @@ Use this package when you need a fixed-dimension tuple of scalars stored inline,
 
 ## Laws
 
+- `v[i]` reads and writes the component at the position `i`, an `Ordinal` in `0..<N`; a position outside that range traps. A literal (`v[0]`) is an `Ordinal`, and `Vector` re-exports the `Ordinal` module for it. An `Int` is not a position: convert it at the boundary where it is checked.
 - `+`, `-`, `zero`, `scaled(by:)`, `==` and `map` act componentwise. `zero` is the additive identity. For finite components, `v - v == .zero` and `v.scaled(by: 2) == v + v`.
 - `dot` accumulates from `.zero` in index order 0 to `N - 1`, so floating-point rounding follows that order. It distributes over `+` when `Scalar` arithmetic is exact, as for integers that do not overflow.
 - For floating-point scalars, `length` is the square root of `v.dot(v)`, and `v.dot(v)` is the squared length. `try v.normalized` is the vector of length one in the same direction, up to rounding; it throws `Vector.Error.zero` for the zero vector and `Vector.Error.nonfinite` when a component is infinite or NaN. It divides by the largest component magnitude before taking the length, so very small and very large vectors normalise without underflow or overflow.

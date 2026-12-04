@@ -15,11 +15,11 @@ extension Vector {
         self.components = InlineArray(repeating: value)
     }
 
-    /// The component at `index`, which must lie in `0..<N`.
+    /// The component at the position `index`, which must lie in `0..<N`.
     @inlinable
-    public subscript<Position: BinaryInteger>(index: Position) -> Scalar {
-        get { components[Int(index)] }
-        set { components[Int(index)] = newValue }
+    public subscript(index: Ordinal) -> Scalar {
+        get { components[index] }
+        set { components[index] = newValue }
     }
 
     @inlinable
@@ -37,7 +37,7 @@ extension Vector where Scalar: Numeric {
     @inlinable
     public func dot(_ other: Self) -> Scalar {
         var result: Scalar = .zero
-        (0..<N).forEach { i in result += self[i] * other[i] }
+        (0..<N).forEach { i in result += components[i] * other.components[i] }
         return result
     }
 }
@@ -84,18 +84,18 @@ extension Vector: Swift::AdditiveArithmetic where Scalar: Swift::AdditiveArithme
     public static var zero: Self { Self(repeating: .zero) }
     @inlinable
     public static func + (lhs: Self, rhs: Self) -> Self {
-        Self(InlineArray { lhs[$0] + rhs[$0] })
+        Self(InlineArray { lhs.components[$0] + rhs.components[$0] })
     }
     @inlinable
     public static func - (lhs: Self, rhs: Self) -> Self {
-        Self(InlineArray { lhs[$0] - rhs[$0] })
+        Self(InlineArray { lhs.components[$0] - rhs.components[$0] })
     }
 }
 
 extension Vector: Swift::Equatable where Scalar: Swift::Equatable {
     @inlinable
     public static func == (lhs: Self, rhs: Self) -> Bool {
-        for i in 0..<N where lhs[i] != rhs[i] { return false }
+        for i in 0..<N where lhs.components[i] != rhs.components[i] { return false }
         return true
     }
 }
@@ -103,6 +103,6 @@ extension Vector: Swift::Equatable where Scalar: Swift::Equatable {
 extension Vector: Swift::Hashable where Scalar: Swift::Hashable {
     @inlinable
     public func hash(into hasher: inout Hasher) {
-        (0..<N).forEach { i in hasher.combine(self[i]) }
+        (0..<N).forEach { i in hasher.combine(components[i]) }
     }
 }

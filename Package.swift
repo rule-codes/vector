@@ -20,6 +20,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/iterator", branch: "main"),
         .package(url: "https://github.com/rule-codes/sequence", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ordinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/numeric", branch: "main"),
     ],
     targets: [
@@ -30,6 +31,7 @@ let package = Package(
                 .product(name: "Iterator", package: "iterator"),
                 .product(name: "Sequence", package: "sequence"),
                 .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Ordinal", package: "ordinal"),
             ],
             path: "Sources/Vector"
         ),

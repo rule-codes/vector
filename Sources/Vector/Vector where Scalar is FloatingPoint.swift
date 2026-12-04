@@ -18,14 +18,14 @@ extension Vector where Scalar: FloatingPoint {
             var finite = true
             var largest: Scalar = .zero
             (0..<N).forEach { index in
-                finite = finite && self[index].isFinite
-                largest = Swift.max(largest, self[index].magnitude)
+                finite = finite && components[index].isFinite
+                largest = Swift.max(largest, components[index].magnitude)
             }
             guard finite else { throw .nonfinite }
             guard largest > .zero else { throw .zero }
-            let reduced = Self(InlineArray { self[$0] / largest })
+            let reduced = Self(InlineArray { components[$0] / largest })
             let length = reduced.length
-            return Self(InlineArray { reduced[$0] / length })
+            return Self(InlineArray { reduced.components[$0] / length })
         }
     }
 
@@ -39,6 +39,6 @@ extension Vector where Scalar: FloatingPoint {
     /// finite components. Shares outside 0 to 1 continue along the same line.
     @inlinable
     public func interpolated(to other: Self, at share: Scalar) -> Self {
-        Self(InlineArray { self[$0] * (1 - share) + other[$0] * share })
+        Self(InlineArray { components[$0] * (1 - share) + other.components[$0] * share })
     }
 }

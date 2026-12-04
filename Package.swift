@@ -7,9 +7,6 @@ let package = Package(
     products: [
         .library(name: "Vector", targets: ["Vector"]),
         .library(name: "Vector Angle", targets: ["Vector Angle"]),
-
-        .library(name: "Vector Foundation Integration", targets: ["Vector Foundation Integration"]),
-        .library(name: "Vector Test Support", targets: ["Vector Test Support"]),
     ],
     traits: [
         .trait(name: "Angle", description: "Vector Angle: a unit vector given by azimuth and elevation"),
@@ -44,26 +41,10 @@ let package = Package(
             ],
             path: "Sources/Vector Angle"
         ),
-
-        .target(
-            name: "Vector Foundation Integration",
-            dependencies: [
-                .target(name: "Vector")
-            ],
-            path: "Sources/Vector Foundation Integration"
-        ),
-        .target(
-            name: "Vector Test Support",
-            dependencies: [
-                .target(name: "Vector")
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "Vector Tests",
             dependencies: [
-                .target(name: "Vector"),
-                .target(name: "Vector Test Support"),
+                .target(name: "Vector")
             ],
             path: "Tests/Vector Tests"
         ),
@@ -87,13 +68,13 @@ let package = Package(
         ),
         .testTarget(
             name: "Vector Iterator Integration Tests",
-            dependencies: [.target(name: "Vector"), .target(name: "Vector Test Support"), .product(name: "Iterator", package: "iterator")],
+            dependencies: [.target(name: "Vector"), .product(name: "Iterator", package: "iterator")],
             path: "Tests/Vector Iterator Integration Tests"
         ),
         .testTarget(
             name: "Vector Sequence Integration Tests",
             dependencies: [
-                .target(name: "Vector"), .target(name: "Vector Test Support"), .product(name: "Sequence", package: "sequence"),
+                .target(name: "Vector"), .product(name: "Sequence", package: "sequence"),
                 .product(name: "Cardinal", package: "cardinal"),
             ],
             path: "Tests/Vector Sequence Integration Tests"

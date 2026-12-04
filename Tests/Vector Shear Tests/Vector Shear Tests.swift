@@ -16,10 +16,10 @@
 
             @Test func `Overflow and nonfinite inputs are rejected by the integration`() throws {
                 let shear = try Shear<2, Double>(target: .primary, source: .secondary, factor: Scale(2))
-                #expect(throws: Shear<2, Double>.ApplicationError.nonfiniteCoordinate) {
+                #expect(throws: Vector<2, Double>.Error.nonfinite) {
                     try shear.applied(to: Vector(x: 0.0, y: Double.greatestFiniteMagnitude))
                 }
-                #expect(throws: Shear<2, Double>.ApplicationError.nonfiniteCoordinate) {
+                #expect(throws: Vector<2, Double>.Error.nonfinite) {
                     try shear.applied(to: Vector(x: Double.nan, y: 0.0))
                 }
             }
@@ -40,7 +40,7 @@
                 for index in 0..<3 {
                     var vector = Vector<3, Double>(InlineArray(repeating: 1))
                     vector[index] = value
-                    #expect(throws: Shear<3, Double>.ApplicationError.nonfiniteCoordinate) {
+                    #expect(throws: Vector<3, Double>.Error.nonfinite) {
                         try shear.applied(to: vector)
                     }
                 }
@@ -48,7 +48,7 @@
 
             @Test func `Addition overflow is rejected even when multiplication stays finite`() throws {
                 let shear = try Shear<2, Double>(target: .primary, source: .secondary, factor: Scale(1))
-                #expect(throws: Shear<2, Double>.ApplicationError.nonfiniteCoordinate) {
+                #expect(throws: Vector<2, Double>.Error.nonfinite) {
                     try shear.applied(to: Vector(x: Double.greatestFiniteMagnitude, y: Double.greatestFiniteMagnitude))
                 }
             }

@@ -3,7 +3,6 @@
     import Sequence
     import Testing
     import Vector
-    import Vector_Test_Support
 
     enum `Vector Sequence Tests` {}
 

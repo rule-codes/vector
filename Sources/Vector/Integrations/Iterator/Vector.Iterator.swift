@@ -13,6 +13,9 @@
             }
         }
 
+        // swift-linter:disable:next compound identifier
+        // REASON: the name is the `makeIterator()` requirement of `Sequenceable` (and of `Swift.Sequence`); the
+        // conformance is declared under the `Sequence` trait, in `Vector+Sequenceable.swift`.
         public consuming func makeIterator() -> Iterator { Iterator(self, reverse: false) }
 
         public struct Reversed {
@@ -35,7 +38,11 @@
     }
 
     extension Vector.Reversed {
-        public typealias Iterator = Vector<N, Scalar>.Iterator
-        public consuming func makeIterator() -> Iterator { Iterator(vector, reverse: true) }
+        // swift-linter:disable:next compound identifier
+        // REASON: the name is the `makeIterator()` requirement of `Sequenceable` (and of `Swift.Sequence`); the
+        // conformance is declared under the `Sequence` trait, in `Vector+Sequenceable.swift`.
+        public consuming func makeIterator() -> Vector<N, Scalar>.Iterator {
+            Vector<N, Scalar>.Iterator(vector, reverse: true)
+        }
     }
 #endif

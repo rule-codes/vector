@@ -15,15 +15,18 @@ extension Vector {
         self.components = InlineArray(repeating: value)
     }
 
+    /// The component at `index`, which must lie in `0..<N`.
     @inlinable
-    public subscript(index: Int) -> Scalar {
-        get { components[index] }
-        set { components[index] = newValue }
+    public subscript<Position: BinaryInteger>(index: Position) -> Scalar {
+        get { components[Int(index)] }
+        set { components[Int(index)] = newValue }
     }
 
     @inlinable
-    public func map<Result>(_ transform: (Scalar) throws -> Result) rethrows -> Vector<N, Result> {
-        try Vector<N, Result>(InlineArray { try transform(components[$0]) })
+    public func map<Result, Failure: Swift::Error>(
+        _ transform: (Scalar) throws(Failure) -> Result
+    ) throws(Failure) -> Vector<N, Result> {
+        try Vector<N, Result>(InlineArray { (index: Int) throws(Failure) -> Result in try transform(components[index]) })
     }
 }
 

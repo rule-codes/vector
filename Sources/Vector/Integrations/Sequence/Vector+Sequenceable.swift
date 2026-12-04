@@ -1,5 +1,5 @@
 #if Sequence
-    @_exported public import Sequence
+    public import Sequence
 
     extension Vector: Sequenceable {
         public typealias Element = Scalar

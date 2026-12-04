@@ -45,4 +45,9 @@
             Vector<N, Scalar>.Iterator(vector, reverse: true)
         }
     }
+
+    extension Vector.Reversed {
+        @available(*, deprecated, renamed: "Vector.Iterator")
+        public typealias Iterator = Vector<N, Scalar>.Iterator
+    }
 #endif

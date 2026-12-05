@@ -15,11 +15,11 @@ extension Vector {
         self.components = InlineArray(repeating: value)
     }
 
-    /// The component at the position `index`, which must lie in `0..<N`.
+    /// The component at `position`, which must lie in `0..<N`.
     @inlinable
-    public subscript(index: Ordinal) -> Scalar {
-        get { components[index] }
-        set { components[index] = newValue }
+    public subscript(position: Ordinal) -> Scalar {
+        get { components[position] }
+        set { components[position] = newValue }
     }
 
     @inlinable

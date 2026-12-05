@@ -14,13 +14,13 @@
             @Test func `No azimuth and no elevation is ahead, a right elevation is up`() {
                 let ahead = Unit(azimuth: 0, elevation: 0)
                 #expect(ahead == .z)
-                let up = Unit(azimuth: 0.7, elevation: Radian(Double.pi / 2))
+                let up = Unit(azimuth: 0.7, elevation: Angle.Radian.Value(Double.pi / 2))
                 #expect(abs(up.vector.y - 1) <= Double.ulpOfOne)
                 #expect(abs(up.vector.x) < 1e-15 && abs(up.vector.z) < 1e-15)
             }
 
             @Test func `A right azimuth turns from ahead toward x`() {
-                let side = Unit(azimuth: Radian(Double.pi / 2), elevation: 0)
+                let side = Unit(azimuth: Angle.Radian.Value(Double.pi / 2), elevation: 0)
                 #expect(abs(side.vector.x - 1) <= Double.ulpOfOne)
                 #expect(abs(side.vector.z) < 1e-15)
             }
@@ -28,7 +28,7 @@
             @Test func `Every direction has length one up to rounding`() {
                 for azimuth in stride(from: -3.0, through: 3.0, by: 0.37) {
                     for elevation in stride(from: -1.5, through: 1.5, by: 0.29) {
-                        let unit = Unit(azimuth: Radian(azimuth), elevation: Radian(elevation))
+                        let unit = Unit(azimuth: Angle.Radian.Value(azimuth), elevation: Angle.Radian.Value(elevation))
                         #expect(abs(unit.vector.length - 1) <= 4 * Double.ulpOfOne)
                     }
                 }
@@ -44,7 +44,7 @@
                 ]
                 for (direction, azimuth, elevation) in cases {
                     let expected = try direction.normalized
-                    let unit = Unit(azimuth: Radian(azimuth), elevation: Radian(elevation))
+                    let unit = Unit(azimuth: Angle.Radian.Value(azimuth), elevation: Angle.Radian.Value(elevation))
                     #expect((unit.vector - expected).length < 2e-6)
                 }
             }

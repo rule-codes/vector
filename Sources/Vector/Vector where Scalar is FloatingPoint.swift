@@ -17,7 +17,7 @@ extension Vector where Scalar: FloatingPoint {
         get throws(Error) {
             var finite = true
             var largest: Scalar = .zero
-            (0..<N).forEach { index in
+            for index in (0..<N) {
                 finite = finite && components[index].isFinite
                 largest = Swift.max(largest, components[index].magnitude)
             }

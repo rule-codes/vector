@@ -37,7 +37,7 @@ extension Vector where Scalar: Numeric {
     @inlinable
     public func dot(_ other: Self) -> Scalar {
         var result: Scalar = .zero
-        (0..<N).forEach { i in result += components[i] * other.components[i] }
+        for i in (0..<N) { result += components[i] * other.components[i] }
         return result
     }
 }
@@ -103,6 +103,6 @@ extension Vector: Swift::Equatable where Scalar: Swift::Equatable {
 extension Vector: Swift::Hashable where Scalar: Swift::Hashable {
     @inlinable
     public func hash(into hasher: inout Hasher) {
-        (0..<N).forEach { i in hasher.combine(components[i]) }
+        for i in (0..<N) { hasher.combine(components[i]) }
     }
 }

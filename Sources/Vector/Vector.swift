@@ -1,4 +1,4 @@
-public struct Vector<let N: Int, Scalar> {
+@frozen public struct Vector<let N: Int, Scalar> {
     public var components: InlineArray<N, Scalar>
 
     @inlinable
@@ -15,7 +15,6 @@ extension Vector {
         self.components = InlineArray(repeating: value)
     }
 
-    /// The component at `position`, which must lie in `0..<N`.
     @inlinable
     public subscript(position: Ordinal) -> Scalar {
         get { components[position] }

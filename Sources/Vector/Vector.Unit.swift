@@ -1,5 +1,5 @@
 extension Vector where Scalar: FloatingPoint {
-    public struct Unit {
+    @frozen public struct Unit {
         public let vector: Vector<N, Scalar>
 
         @inlinable

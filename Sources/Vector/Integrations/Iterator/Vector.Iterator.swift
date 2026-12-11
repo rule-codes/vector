@@ -2,7 +2,7 @@
     public import Iterator
 
     extension Vector {
-        public struct Iterator: Iterator::Iterator.`Protocol` {
+        @frozen public struct Iterator: Iterator::Iterator.`Protocol` {
             private let vector: Vector<N, Scalar>
             private let reverse: Bool
             private var position: Int = 0
@@ -18,7 +18,7 @@
         // conformance is declared under the `Sequence` trait, in `Vector+Sequenceable.swift`.
         public consuming func makeIterator() -> Iterator { Iterator(self, reverse: false) }
 
-        public struct Reversed {
+        @frozen public struct Reversed {
             fileprivate let vector: Vector<N, Scalar>
         }
 

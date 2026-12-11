@@ -1,10 +1,7 @@
 extension Vector {
 
-    /// Why a vector has no direction to give.
-    public enum Error: Swift::Error, Hashable, Sendable {
-        /// Every component is zero.
+    @frozen public enum Error: Swift::Error, Hashable, Sendable {
         case zero
-        /// A component is infinite or NaN.
         case nonfinite
     }
 }

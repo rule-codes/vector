@@ -63,12 +63,16 @@
 
         @Test
         func `Vector normalized by hand`() {
-            Self.record("Vector.normalized", expected: 0) { Benchmark.consume(try? Self.vector.normalized) }
+            Self.record("Vector.normalized", expected: 0) {
+                do throws(Vector<3, Double>.Error) { Benchmark.consume(try Self.vector.normalized) } catch {}
+            }
         }
 
         @Test
         func `Vector unit by hand`() {
-            Self.record("Vector.unit", expected: 0) { Benchmark.consume(try? Self.vector.unit) }
+            Self.record("Vector.unit", expected: 0) {
+                do throws(Vector<3, Double>.Error) { Benchmark.consume(try Self.vector.unit) } catch {}
+            }
         }
 
         @Test
@@ -119,9 +123,11 @@
         }
 
         @Test
-        func `Shear applied by hand`() {
-            let shear = try! Shear<3, Double>(target: .primary, source: .secondary, factor: Scale(0.5))
-            Self.record("Shear.applied(to:)", expected: 0) { Benchmark.consume(try? shear.applied(to: Self.vector)) }
+        func `Shear applied by hand`() throws(Shear<3, Double>.Error) {
+            let shear = try Shear<3, Double>(target: .primary, source: .secondary, factor: Scale(0.5))
+            Self.record("Shear.applied(to:)", expected: 0) {
+                do throws(Vector<3, Double>.Error) { Benchmark.consume(try shear.applied(to: Self.vector)) } catch {}
+            }
         }
     }
 #endif

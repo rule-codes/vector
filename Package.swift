@@ -46,7 +46,11 @@ let package = Package(
         .testTarget(
             name: "Vector Tests",
             dependencies: [
-                .target(name: "Vector")
+                .target(name: "Vector"),
+                .product(name: "Shear", package: "shear"),
+                .product(name: "Iterator", package: "iterator"),
+                .product(name: "Sequence", package: "sequence"),
+                .product(name: "Cardinal", package: "cardinal"),
             ],
             path: "Tests/Vector Tests"
         ),
@@ -59,27 +63,6 @@ let package = Package(
                 .product(name: "Numeric", package: "numeric"),
             ],
             path: "Tests/Vector Angle Tests"
-        ),
-        .testTarget(
-            name: "Vector Shear Tests",
-            dependencies: [
-                .target(name: "Vector"),
-                .product(name: "Shear", package: "shear"),
-            ],
-            path: "Tests/Vector Shear Tests"
-        ),
-        .testTarget(
-            name: "Vector Iterator Integration Tests",
-            dependencies: [.target(name: "Vector"), .product(name: "Iterator", package: "iterator")],
-            path: "Tests/Vector Iterator Integration Tests"
-        ),
-        .testTarget(
-            name: "Vector Sequence Integration Tests",
-            dependencies: [
-                .target(name: "Vector"), .product(name: "Sequence", package: "sequence"),
-                .product(name: "Cardinal", package: "cardinal"),
-            ],
-            path: "Tests/Vector Sequence Integration Tests"
         ),
     ],
     swiftLanguageModes: [.v6]

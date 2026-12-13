@@ -30,7 +30,7 @@
         @Test
         func `Vector Unit init by hand`() {
             Self.record("Vector.Unit.init(_:)", expected: 0) {
-                Benchmark.consume(try? Unit(Vector(x: 3, y: 4, z: 0)))
+                do throws(Vector<3, Double>.Error) { Benchmark.consume(try Unit(Vector(x: 3, y: 4, z: 0))) } catch {}
             }
         }
 

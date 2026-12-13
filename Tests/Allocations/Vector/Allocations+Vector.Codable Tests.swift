@@ -11,7 +11,7 @@
         func `Vector encode by hand`() {
             let encoder = JSONEncoder()
             Self.record("Vector.encode(to:)", expected: 11) {
-                Benchmark.consume(try? encoder.encode(Vector<3, Double>(x: 1, y: 2, z: 3)))
+                do { Benchmark.consume(try encoder.encode(Vector<3, Double>(x: 1, y: 2, z: 3))) } catch {}
             }
         }
 
@@ -19,7 +19,7 @@
         func `Vector decode by hand`() {
             let decoder = JSONDecoder()
             Self.record("Vector.init(from:)", expected: 16) {
-                Benchmark.consume(try? decoder.decode(Vector<3, Double>.self, from: Self.encodedVector))
+                do { Benchmark.consume(try decoder.decode(Vector<3, Double>.self, from: Self.encodedVector)) } catch {}
             }
         }
     }

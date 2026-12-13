@@ -65,10 +65,13 @@ extension Vector.Unit where N == 3 {
     @inlinable
     public func normal(with other: Self) -> Self {
         let product = vector.cross(other.vector)
-        if let unit = try? Self(product) { return unit }
+        do throws(Vector<3, Scalar>.Error) { return try Self(product) } catch {}
         let (x, y, z) = (other.vector[0].magnitude, other.vector[1].magnitude, other.vector[2].magnitude)
         let axis: Self = x <= y && x <= z ? .x : (y <= z ? .y : .z)
-        guard let unit = try? Self(axis.vector.cross(other.vector)) else { return Self(_unchecked: product) }
-        return unit
+        do throws(Vector<3, Scalar>.Error) {
+            return try Self(axis.vector.cross(other.vector))
+        } catch {
+            return Self(_unchecked: product)
+        }
     }
 }

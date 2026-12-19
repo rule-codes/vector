@@ -1,4 +1,4 @@
-#if Iterator
+#if Sequence
     import Iterator
     import Testing
     import Vector

@@ -1,4 +1,4 @@
-#if Iterator
+#if Sequence
     public import Iterator
 
     extension Vector {
@@ -12,11 +12,6 @@
                 self.reverse = reverse
             }
         }
-
-        // swift-linter:disable:next compound identifier
-        // REASON: the name is the `makeIterator()` requirement of `Sequenceable` (and of `Swift.Sequence`); the
-        // conformance is declared under the `Sequence` trait, in `Vector+Sequenceable.swift`.
-        public consuming func makeIterator() -> Iterator { Iterator(self, reverse: false) }
     }
 
     extension Vector.Iterator {

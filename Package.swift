@@ -39,7 +39,7 @@ let package = Package(
             name: "Vector Angle",
             dependencies: [
                 .target(name: "Vector"),
-                .product(name: "Angle", package: "angle"),
+                .product(name: "Angle", package: "angle", condition: .when(traits: ["Angle"])),
             ],
             path: "Sources/Vector Angle"
         ),

@@ -30,7 +30,6 @@ let package = Package(
                 .product(name: "Shear", package: "shear"),
                 .product(name: "Iterator", package: "iterator"),
                 .product(name: "Sequence", package: "sequence"),
-                .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Ordinal", package: "ordinal"),
             ],
             path: "Sources/Vector"
@@ -47,7 +46,6 @@ let package = Package(
             name: "Vector Tests",
             dependencies: [
                 .target(name: "Vector"),
-                .product(name: "Shear", package: "shear"),
                 .product(name: "Iterator", package: "iterator"),
                 .product(name: "Sequence", package: "sequence"),
                 .product(name: "Cardinal", package: "cardinal"),

@@ -57,8 +57,8 @@ let package = Package(
             dependencies: [
                 .target(name: "Vector"),
                 .target(name: "Vector Angle"),
-                .product(name: "Angle", package: "angle"),
-                .product(name: "Numeric", package: "numeric"),
+                .product(name: "Angle", package: "angle", condition: .when(traits: ["Angle"])),
+                .product(name: "Numeric", package: "numeric", condition: .when(traits: ["Angle"])),
             ],
             path: "Tests/Vector Angle Tests"
         ),

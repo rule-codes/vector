@@ -35,8 +35,9 @@ extension Vector where Scalar: Numeric {
 
     @inlinable
     public func dot(_ other: Self) -> Scalar {
-        var result: Scalar = .zero
-        for i in (0..<N) { result += components[i] * other.components[i] }
+        guard N > 0 else { return .zero }
+        var result = components[0] * other.components[0]
+        for i in 1..<N { result += components[i] * other.components[i] }
         return result
     }
 }

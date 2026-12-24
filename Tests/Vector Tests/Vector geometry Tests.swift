@@ -12,6 +12,13 @@ extension `Vector geometry Tests` {
             #expect(Vector<2, Double>.zero.length == 0)
         }
 
+        @Test func `The dot product is the sum of the products alone, the sign of a zero included`() {
+            #expect(Vector<1, Double>(x: -2).dot(.zero).sign == .minus)
+            #expect(Vector<3, Double>(x: -1, y: -2, z: -3).dot(.zero).sign == .minus)
+            #expect(Vector<3, Double>(x: -1, y: 2, z: -3).dot(.zero).sign == .plus)
+            #expect(Vector<0, Double>([]).dot(.zero) == 0)
+        }
+
         @Test func `A normalised vector has length one and keeps its direction`() throws {
             let value = Vector<3, Double>(x: 2, y: 3, z: 6)
             let unit = try value.normalized

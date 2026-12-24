@@ -1,6 +1,14 @@
 extension Vector where Scalar: FloatingPoint {
 
     @inlinable
+    @inline(__always)
+    public func divided(by divisor: Scalar) -> Self {
+        var result = self
+        for i in 0..<N { result.components[i] /= divisor }
+        return result
+    }
+
+    @inlinable
     public var length: Scalar {
         dot(self).squareRoot()
     }
@@ -16,9 +24,8 @@ extension Vector where Scalar: FloatingPoint {
             }
             guard finite else { throw .nonfinite }
             guard largest > .zero else { throw .zero }
-            let reduced = Self(InlineArray { components[$0] / largest })
-            let length = reduced.length
-            return Self(InlineArray { reduced.components[$0] / length })
+            let reduced = divided(by: largest)
+            return reduced.divided(by: reduced.length)
         }
     }
 

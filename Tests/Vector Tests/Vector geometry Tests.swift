@@ -19,6 +19,13 @@ extension `Vector geometry Tests` {
             #expect(Vector<0, Double>([]).dot(.zero) == 0)
         }
 
+        @Test func `Negating and dividing act on each component, the sign of a zero included`() {
+            #expect(-Vector<3, Int>(x: 1, y: -2, z: 0) == Vector(x: -1, y: 2, z: 0))
+            #expect((-Vector<2, Double>.zero).x.sign == .minus)
+            #expect(Vector<3, Double>(x: 1, y: -2, z: 6).divided(by: 4) == Vector(x: 0.25, y: -0.5, z: 1.5))
+            #expect(Vector<2, Double>(x: 1, y: -1).divided(by: 0) == Vector(x: .infinity, y: -.infinity))
+        }
+
         @Test func `A normalised vector has length one and keeps its direction`() throws {
             let value = Vector<3, Double>(x: 2, y: 3, z: 6)
             let unit = try value.normalized

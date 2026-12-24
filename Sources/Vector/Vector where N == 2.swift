@@ -6,13 +6,13 @@ extension Vector where N == 2 {
 
     @inlinable
     public var x: Scalar {
-        get { self[0] }
-        set { self[0] = newValue }
+        get { components[0] }
+        set { components[0] = newValue }
     }
 
     @inlinable
     public var y: Scalar {
-        get { self[1] }
-        set { self[1] = newValue }
+        get { components[1] }
+        set { components[1] = newValue }
     }
 }

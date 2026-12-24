@@ -38,7 +38,7 @@ extension Vector.Unit: Swift::Hashable {
 extension Vector.Unit {
     @inlinable
     public var negated: Self {
-        Self(_unchecked: vector.map { -$0 })
+        Self(_unchecked: -vector)
     }
 
     @inlinable

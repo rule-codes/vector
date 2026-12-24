@@ -6,7 +6,7 @@ extension Vector where N == 1 {
 
     @inlinable
     public var x: Scalar {
-        get { self[0] }
-        set { self[0] = newValue }
+        get { components[0] }
+        set { components[0] = newValue }
     }
 }

@@ -31,9 +31,15 @@ extension Vector {
 
 extension Vector where Scalar: Numeric {
     @inlinable
-    public func scaled(by factor: Scalar) -> Self { map { $0 * factor } }
+    @inline(__always)
+    public func scaled(by factor: Scalar) -> Self {
+        var result = self
+        for i in 0..<N { result.components[i] *= factor }
+        return result
+    }
 
     @inlinable
+    @inline(__always)
     public func dot(_ other: Self) -> Scalar {
         guard N > 0 else { return .zero }
         var result = components[0] * other.components[0]
@@ -83,17 +89,24 @@ extension Vector: Swift::AdditiveArithmetic where Scalar: Swift::AdditiveArithme
     @inlinable
     public static var zero: Self { Self(repeating: .zero) }
     @inlinable
+    @inline(__always)
     public static func + (lhs: Self, rhs: Self) -> Self {
-        Self(InlineArray { lhs.components[$0] + rhs.components[$0] })
+        var result = lhs
+        for i in 0..<N { result.components[i] += rhs.components[i] }
+        return result
     }
     @inlinable
+    @inline(__always)
     public static func - (lhs: Self, rhs: Self) -> Self {
-        Self(InlineArray { lhs.components[$0] - rhs.components[$0] })
+        var result = lhs
+        for i in 0..<N { result.components[i] -= rhs.components[i] }
+        return result
     }
 }
 
 extension Vector: Swift::Equatable where Scalar: Swift::Equatable {
     @inlinable
+    @inline(__always)
     public static func == (lhs: Self, rhs: Self) -> Bool {
         for i in 0..<N where lhs.components[i] != rhs.components[i] { return false }
         return true

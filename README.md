@@ -10,7 +10,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `.package(url: "https://github.com/rule-codes/vector", branch: "main")`
 - `.product(name: "Vector", package: "vector")`
-- `.product(name: "Vector Angle", package: "vector")`
+- `.product(name: "Vector Angle", package: "vector")`, which needs `traits: ["Angle"]` on the `.package` line
 
 ## Products
 

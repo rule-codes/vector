@@ -1,7 +1,7 @@
 extension Vector where Scalar: FloatingPoint {
 
     @inlinable
-    @inline(__always)
+    @inline(always)
     public func divided(by divisor: Scalar) -> Self {
         var result = self
         for i in 0..<N { result.components[i] /= divisor }
@@ -10,7 +10,7 @@ extension Vector where Scalar: FloatingPoint {
 
     @inlinable
     public var length: Scalar {
-        dot(self).squareRoot()
+        @inline(always) get { dot(self).squareRoot() }
     }
 
     @inlinable

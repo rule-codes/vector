@@ -2,6 +2,7 @@
     public var components: InlineArray<N, Scalar>
 
     @inlinable
+    @inline(always)
     public init(_ components: consuming InlineArray<N, Scalar>) {
         self.components = components
     }
@@ -31,7 +32,7 @@ extension Vector {
 
 extension Vector where Scalar: Numeric {
     @inlinable
-    @inline(__always)
+    @inline(always)
     public func scaled(by factor: Scalar) -> Self {
         var result = self
         for i in 0..<N { result.components[i] *= factor }
@@ -39,7 +40,7 @@ extension Vector where Scalar: Numeric {
     }
 
     @inlinable
-    @inline(__always)
+    @inline(always)
     public func dot(_ other: Self) -> Scalar {
         guard N > 0 else { return .zero }
         var result = components[0] * other.components[0]
@@ -89,14 +90,14 @@ extension Vector: Swift::AdditiveArithmetic where Scalar: Swift::AdditiveArithme
     @inlinable
     public static var zero: Self { Self(repeating: .zero) }
     @inlinable
-    @inline(__always)
+    @inline(always)
     public static func + (lhs: Self, rhs: Self) -> Self {
         var result = lhs
         for i in 0..<N { result.components[i] += rhs.components[i] }
         return result
     }
     @inlinable
-    @inline(__always)
+    @inline(always)
     public static func - (lhs: Self, rhs: Self) -> Self {
         var result = lhs
         for i in 0..<N { result.components[i] -= rhs.components[i] }
@@ -106,7 +107,7 @@ extension Vector: Swift::AdditiveArithmetic where Scalar: Swift::AdditiveArithme
 
 extension Vector: Swift::Equatable where Scalar: Swift::Equatable {
     @inlinable
-    @inline(__always)
+    @inline(always)
     public static func == (lhs: Self, rhs: Self) -> Bool {
         for i in 0..<N where lhs.components[i] != rhs.components[i] { return false }
         return true
@@ -115,6 +116,7 @@ extension Vector: Swift::Equatable where Scalar: Swift::Equatable {
 
 extension Vector: Swift::Hashable where Scalar: Swift::Hashable {
     @inlinable
+    @inline(always)
     public func hash(into hasher: inout Hasher) {
         for i in (0..<N) { hasher.combine(components[i]) }
     }

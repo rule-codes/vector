@@ -1,4 +1,4 @@
-@_exported public import Ordinal
+@_exported public import Finite
 
 #if Shear
     @_exported public import Shear

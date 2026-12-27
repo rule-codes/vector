@@ -18,7 +18,7 @@ extension Vector {
 
     @inlinable
     @inline(always)
-    public subscript(position: Ordinal) -> Scalar {
+    public subscript(position: Finite.Ordinal<N>) -> Scalar {
         get { components[position] }
         set { components[position] = newValue }
     }

@@ -1,6 +1,5 @@
 #if (os(macOS) || os(Linux)) && !DEBUG
     import Benchmark
-    import Ordinal
     import Scale
     import Shear
     import Testing
@@ -89,8 +88,8 @@
         func `Vector subscript by hand`() {
             Self.record("Vector.subscript(_:)", expected: 0) {
                 var vector = Self.vector
-                vector[1 as Ordinal] = 5
-                Benchmark.consume(vector[2 as Ordinal])
+                vector[1] = 5
+                Benchmark.consume(vector[2])
             }
         }
 

@@ -9,9 +9,9 @@
                 guard vector.components[index].isFinite else { throw .nonfinite }
             }
             var result = vector
-            let value = vector[target.ordinal] + factor.value * vector[source.ordinal]
+            let value = vector.components[target.underlying] + factor.value * vector.components[source.underlying]
             guard value.isFinite else { throw .nonfinite }
-            result[target.ordinal] = value
+            result.components[target.underlying] = value
             return result
         }
     }

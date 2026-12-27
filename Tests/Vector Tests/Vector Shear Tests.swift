@@ -37,7 +37,7 @@
             @Test(arguments: [Double.infinity, -Double.infinity, Double.nan])
             func `Every nonfinite coordinate is rejected including unchanged coordinates`(value: Double) throws {
                 let shear = try Shear<3, Double>(target: .primary, source: .secondary, factor: Scale(0))
-                for index: Ordinal in [0, 1, 2] {
+                for index in Finite.Ordinal<3>.allCases {
                     var vector = Vector<3, Double>(InlineArray(repeating: 1))
                     vector[index] = value
                     #expect(throws: Vector<3, Double>.Error.nonfinite) {

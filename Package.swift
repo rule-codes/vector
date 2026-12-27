@@ -27,9 +27,17 @@ let package = Package(
         .target(
             name: "Vector",
             dependencies: [
-                .product(name: "Shear", package: "shear"),
-                .product(name: "Iterator", package: "iterator"),
-                .product(name: "Sequence", package: "sequence"),
+                .product(name: "Shear", package: "shear", condition: .when(traits: ["Shear"])),
+                .product(
+                    name: "Iterator",
+                    package: "iterator",
+                    condition: .when(traits: ["Sequence"])
+                ),
+                .product(
+                    name: "Sequence",
+                    package: "sequence",
+                    condition: .when(traits: ["Sequence"])
+                ),
                 .product(name: "Finite", package: "finite"),
             ],
             path: "Sources/Vector"
@@ -46,9 +54,21 @@ let package = Package(
             name: "Vector Tests",
             dependencies: [
                 .target(name: "Vector"),
-                .product(name: "Iterator", package: "iterator"),
-                .product(name: "Sequence", package: "sequence"),
-                .product(name: "Cardinal", package: "cardinal"),
+                .product(
+                    name: "Iterator",
+                    package: "iterator",
+                    condition: .when(traits: ["Sequence"])
+                ),
+                .product(
+                    name: "Sequence",
+                    package: "sequence",
+                    condition: .when(traits: ["Sequence"])
+                ),
+                .product(
+                    name: "Cardinal",
+                    package: "cardinal",
+                    condition: .when(traits: ["Sequence"])
+                ),
             ],
             path: "Tests/Vector Tests"
         ),

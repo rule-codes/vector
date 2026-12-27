@@ -4,7 +4,7 @@ extension Vector where Scalar: SignedNumeric {
     @inline(always)
     public static prefix func - (vector: Self) -> Self {
         var result = vector
-        for i in 0..<N { result.components[i].negate() }
+        for i in result.components.indices { result.components[i].negate() }
         return result
     }
 }

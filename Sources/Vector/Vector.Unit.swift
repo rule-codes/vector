@@ -10,7 +10,7 @@ extension Vector where Scalar: FloatingPoint {
         @inlinable
         public init(_ vector: Vector<N, Scalar>) throws(Vector<N, Scalar>.Error) {
             let square = vector.dot(vector)
-            if (square - 1).magnitude <= Scalar(8 * N) * .ulpOfOne {
+            if (square - 1).magnitude <= Scalar(8 &* N) * .ulpOfOne {
                 self.vector = vector
             } else {
                 self.vector = try vector.normalized

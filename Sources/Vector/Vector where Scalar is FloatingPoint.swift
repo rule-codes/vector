@@ -4,7 +4,7 @@ extension Vector where Scalar: FloatingPoint {
     @inline(always)
     public func divided(by divisor: Scalar) -> Self {
         var result = self
-        for i in 0..<N { result.components[i] /= divisor }
+        for i in result.components.indices { result.components[i] /= divisor }
         return result
     }
 
@@ -18,7 +18,7 @@ extension Vector where Scalar: FloatingPoint {
         get throws(Error) {
             var finite = true
             var largest: Scalar = .zero
-            for index in (0..<N) {
+            for index in components.indices {
                 finite = finite && components[index].isFinite
                 largest = Swift.max(largest, components[index].magnitude)
             }
@@ -36,6 +36,6 @@ extension Vector where Scalar: FloatingPoint {
 
     @inlinable
     public func interpolated(to other: Self, at share: Scalar) -> Self {
-        Self(InlineArray { components[$0] * (1 - share) + other.components[$0] * share })
+        Self(InlineArray { component($0) * (1 - share) + other.component($0) * share })
     }
 }

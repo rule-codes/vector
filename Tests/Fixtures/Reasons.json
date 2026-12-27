@@ -1,0 +1,170 @@
+[
+  {
+    "place": "Sources/Vector/Vector where N == 3, Scalar is SignedNumeric.swift minor arithmetic",
+    "digest": "1414800ac5b42eb7-7c24db5d86fd4cc9",
+    "claim": "precondition",
+    "reason": "The minus sign is the one AdditiveArithmetic asks of the scalar, and that protocol lets it neither fail nor return nothing. It stops where a component of the cross product does not fit an integer scalar; for floating-point scalars it never stops. Vector overflow Tests hold the first value that stops.",
+    "writer": 9685
+  },
+  {
+    "place": "Sources/Vector/Vector where Scalar is FloatingPoint.swift interpolated arithmetic",
+    "digest": "52ab0e7f1df29357-8ffb4e5789f81e17",
+    "claim": "safe",
+    "reason": "The literal of this line is 1, which init(integerLiteral:) of a FloatingPoint scalar makes without overflow, and floating-point differences do not trap.",
+    "writer": 9685
+  },
+  {
+    "place": "Sources/Vector/Vector where Scalar is SignedNumeric.swift - index",
+    "digest": "5121338ce5e18785-5d6f002d348b045d",
+    "claim": "precondition",
+    "reason": "The negation is the one SignedNumeric asks of the scalar, and that protocol lets it neither fail nor return nothing. It stops for the smallest value of a signed integer, which has no negative; for floating-point scalars it never stops. Vector overflow Tests hold the first value that stops.",
+    "writer": 9685
+  },
+  {
+    "place": "Sources/Vector/Vector.Unit.swift init arithmetic",
+    "digest": "b0f0f4800c0cd7f8-4841c136236d2b17",
+    "claim": "safe",
+    "reason": "The literal of this line is 1, which init(integerLiteral:) of a FloatingPoint scalar makes without overflow, and floating-point differences do not trap.",
+    "writer": 9685
+  },
+  {
+    "place": "Sources/Vector/Vector.swift component index",
+    "digest": "fe39b72e0df52f66-f521132b851d0539",
+    "claim": "safe",
+    "reason": "component(_:) is internal, and each caller hands over a place below N, the count of components in every Vector<N, Scalar>: an index of components.indices of a vector of the same N, an index InlineArray<N, _> gives its closure, 0 after dot(_:) tested that there is a component, 0 to 2 in cross(_:) where N is 3, or in Vector.Iterator.next() a position at least 0 and below N, counted from either end.",
+    "writer": 9685
+  },
+  {
+    "place": "Sources/Vector/Vector.swift scaled arithmetic",
+    "digest": "ee5fc615c441572a-5f43a04c3dadb243",
+    "claim": "precondition",
+    "reason": "The product is the one Numeric asks of the scalar, and that protocol lets it neither fail nor return nothing. It stops where a scaled component does not fit an integer scalar; for floating-point scalars it never stops. Vector overflow Tests hold the first value that stops.",
+    "writer": 9685
+  },
+  {
+    "place": "Sources/Vector/Vector.swift dot arithmetic",
+    "digest": "ac065c7c3fe75a43-8ffb4e5789f81e17",
+    "claim": "precondition",
+    "reason": "The sum is the one AdditiveArithmetic asks of the scalar, and that protocol lets it neither fail nor return nothing. It stops where the dot product does not fit an integer scalar; for floating-point scalars it never stops. Vector overflow Tests hold the first value that stops.",
+    "writer": 9685
+  },
+  {
+    "place": "Sources/Vector/Vector.swift product arithmetic",
+    "digest": "8ab7cd2836be20fa-6f2b2fab0cc22493",
+    "claim": "precondition",
+    "reason": "The product is the one Numeric asks of the scalar, and that protocol lets it neither fail nor return nothing. It stops where a product of two components, in a dot or cross product, does not fit an integer scalar; for floating-point scalars it never stops. Vector overflow Tests hold the first value that stops.",
+    "writer": 9685
+  },
+  {
+    "place": "Sources/Vector/Vector.swift + arithmetic",
+    "digest": "0a3363d552793a72-6f46b19402750169",
+    "claim": "precondition",
+    "reason": "AdditiveArithmetic fixes the signature of + and can neither throw nor return nothing. It stops where a component of the sum does not fit an integer scalar; for floating-point scalars it never stops. Vector overflow Tests hold the first value that stops.",
+    "writer": 9685
+  },
+  {
+    "place": "Sources/Vector/Vector.swift - arithmetic",
+    "digest": "257e34d71166c702-45255e6b6ccc2861",
+    "claim": "precondition",
+    "reason": "AdditiveArithmetic fixes the signature of - and can neither throw nor return nothing. It stops where a component of the difference does not fit an integer scalar; for floating-point scalars it never stops. Vector overflow Tests hold the first value that stops.",
+    "writer": 9685
+  },
+  {
+    "place": "Sources/Vector/Vector where N == 3, Scalar is SignedNumeric.swift cross call",
+    "digest": "08ae2f81b8509fb4-8ffb4e5789f81e17",
+    "claim": "precondition",
+    "reason": "The condition is that of the scalar's own operator, which Numeric and AdditiveArithmetic let neither fail nor return nothing: a cross product stops where one of its components, here x, does not fit an integer scalar. Vector overflow Tests hold the first value that stops.",
+    "writer": 9685
+  },
+  {
+    "place": "Sources/Vector/Vector where N == 3, Scalar is SignedNumeric.swift cross call",
+    "digest": "7f909d493a9a46e8-8ffb4e5789f81e17",
+    "claim": "precondition",
+    "reason": "The condition is that of the scalar's own operator, which Numeric and AdditiveArithmetic let neither fail nor return nothing: a cross product stops where one of its components, here y, does not fit an integer scalar. Vector overflow Tests hold the first value that stops.",
+    "writer": 9685
+  },
+  {
+    "place": "Sources/Vector/Vector where N == 3, Scalar is SignedNumeric.swift cross call",
+    "digest": "c40a9f6bad0fc9cb-8ffb4e5789f81e17",
+    "claim": "precondition",
+    "reason": "The condition is that of the scalar's own operator, which Numeric and AdditiveArithmetic let neither fail nor return nothing: a cross product stops where one of its components, here z, does not fit an integer scalar. Vector overflow Tests hold the first value that stops.",
+    "writer": 9685
+  },
+  {
+    "place": "Sources/Vector/Vector where N == 3, Scalar is SignedNumeric.swift minor call",
+    "digest": "5b3228f629b0b964-7c24db5d86fd4cc9",
+    "claim": "precondition",
+    "reason": "The condition is that of the scalar's own operator, which Numeric and AdditiveArithmetic let neither fail nor return nothing: a cross product stops where this product of two components does not fit an integer scalar. Vector overflow Tests hold the first value that stops.",
+    "writer": 9685
+  },
+  {
+    "place": "Sources/Vector/Vector where N == 3, Scalar is SignedNumeric.swift minor call",
+    "digest": "98f7cffe2ce63c61-7c24db5d86fd4cc9",
+    "claim": "precondition",
+    "reason": "The condition is that of the scalar's own operator, which Numeric and AdditiveArithmetic let neither fail nor return nothing: a cross product stops where this product of two components does not fit an integer scalar. Vector overflow Tests hold the first value that stops.",
+    "writer": 9685
+  },
+  {
+    "place": "Sources/Vector/Vector where Scalar is FloatingPoint.swift length call",
+    "digest": "b4e38f41b3866abd-8ffb4e5789f81e17",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, whose sums, products and negation round and never trap; dot(_:) of this package does nothing else that can stop.",
+    "writer": 9685
+  },
+  {
+    "place": "Sources/Vector/Vector.Unit.swift init call",
+    "digest": "3f93a2fb755e7b84-4841c136236d2b17",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, whose sums, products and negation round and never trap; dot(_:) of this package does nothing else that can stop.",
+    "writer": 9685
+  },
+  {
+    "place": "Sources/Vector/Vector.Unit.swift negated call",
+    "digest": "084084fc10b5fc3c-537f8f5876021b8e",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, whose sums, products and negation round and never trap; the prefix minus of this package does nothing else that can stop.",
+    "writer": 9685
+  },
+  {
+    "place": "Sources/Vector/Vector.Unit.swift dot call",
+    "digest": "1d45aa3d3871a057-ce4ac6068e08cfc8",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, whose sums, products and negation round and never trap; dot(_:) of this package does nothing else that can stop.",
+    "writer": 9685
+  },
+  {
+    "place": "Sources/Vector/Vector.swift dot call",
+    "digest": "49e27dc40110bfa2-8ffb4e5789f81e17",
+    "claim": "precondition",
+    "reason": "The condition is that of the scalar's own operator, which Numeric and AdditiveArithmetic let neither fail nor return nothing: a dot product stops where the product of the first components does not fit an integer scalar. Vector overflow Tests hold the first value that stops.",
+    "writer": 9685
+  },
+  {
+    "place": "Sources/Vector/Vector.swift dot call",
+    "digest": "c39670b56bf5ffef-8ffb4e5789f81e17",
+    "claim": "precondition",
+    "reason": "The condition is that of the scalar's own operator, which Numeric and AdditiveArithmetic let neither fail nor return nothing: a dot product stops where the product of two components does not fit an integer scalar. Vector overflow Tests hold the first value that stops.",
+    "writer": 9685
+  },
+  {
+    "place": "Sources/Vector/Vector.Unit.swift cross call",
+    "digest": "97991d8689424aa7-2550155678a06630",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, whose sums, products and negation round and never trap; cross(_:) of this package does nothing else that can stop.",
+    "writer": 9685
+  },
+  {
+    "place": "Sources/Vector/Vector.Unit.swift normal call",
+    "digest": "0c20a5019708c116-d822539ef33f17c2",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, whose sums, products and negation round and never trap; cross(_:) of this package does nothing else that can stop.",
+    "writer": 9685
+  },
+  {
+    "place": "Sources/Vector/Vector.Unit.swift normal call",
+    "digest": "f4a7412f5b82233c-d822539ef33f17c2",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, whose sums, products and negation round and never trap; cross(_:) of this package does nothing else that can stop.",
+    "writer": 9685
+  }
+]

@@ -4,9 +4,15 @@ extension Vector where N == 3, Scalar: SignedNumeric {
     @inline(always)
     public func cross(_ other: Self) -> Self {
         Self([
-            components[1] * other.components[2] - components[2] * other.components[1],
-            components[2] * other.components[0] - components[0] * other.components[2],
-            components[0] * other.components[1] - components[1] * other.components[0],
+            minor(with: other, 1, 2),
+            minor(with: other, 2, 0),
+            minor(with: other, 0, 1),
         ])
+    }
+
+    @inlinable
+    @inline(always)
+    func minor(with other: Self, _ first: Int, _ second: Int) -> Scalar {
+        product(first, with: other, second) - product(second, with: other, first)
     }
 }

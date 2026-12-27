@@ -5,13 +5,18 @@
 
         @inlinable
         public func applied(to vector: Vector<N, Scalar>) throws(Vector<N, Scalar>.Error) -> Vector<N, Scalar> {
-            for index in 0..<N {
+            for index in vector.components.indices {
                 guard vector.components[index].isFinite else { throw .nonfinite }
             }
+            var shift: Scalar = .zero
+            for index in vector.components.indices where index == source.underlying {
+                shift = factor.value * vector.components[index]
+            }
             var result = vector
-            let value = vector.components[target.underlying] + factor.value * vector.components[source.underlying]
-            guard value.isFinite else { throw .nonfinite }
-            result.components[target.underlying] = value
+            for index in result.components.indices where index == target.underlying {
+                result.components[index] += shift
+                guard result.components[index].isFinite else { throw .nonfinite }
+            }
             return result
         }
     }

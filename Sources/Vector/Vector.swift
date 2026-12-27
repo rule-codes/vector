@@ -12,6 +12,12 @@ extension Vector: Swift::Sendable where Scalar: Swift::Sendable {}
 
 extension Vector {
     @inlinable
+    @inline(always)
+    func component(_ index: Int) -> Scalar {
+        components[index]
+    }
+
+    @inlinable
     public init(repeating value: Scalar) {
         self.components = InlineArray(repeating: value)
     }
@@ -27,7 +33,7 @@ extension Vector {
     public func map<Result, Failure: Swift::Error>(
         _ transform: (Scalar) throws(Failure) -> Result
     ) throws(Failure) -> Vector<N, Result> {
-        try Vector<N, Result>(InlineArray { (index: Int) throws(Failure) -> Result in try transform(components[index]) })
+        try Vector<N, Result>(InlineArray { (index: Int) throws(Failure) -> Result in try transform(component(index)) })
     }
 }
 
@@ -36,17 +42,23 @@ extension Vector where Scalar: Numeric {
     @inline(always)
     public func scaled(by factor: Scalar) -> Self {
         var result = self
-        for i in 0..<N { result.components[i] *= factor }
+        for i in result.components.indices { result.components[i] *= factor }
         return result
     }
 
     @inlinable
     @inline(always)
     public func dot(_ other: Self) -> Scalar {
-        guard N > 0 else { return .zero }
-        var result = components[0] * other.components[0]
-        for i in 1..<N { result += components[i] * other.components[i] }
+        guard !components.isEmpty else { return .zero }
+        var result = product(0, with: other, 0)
+        for i in components.indices where i > 0 { result += product(i, with: other, i) }
         return result
+    }
+
+    @inlinable
+    @inline(always)
+    func product(_ index: Int, with other: Self, _ position: Int) -> Scalar {
+        component(index) * other.component(position)
     }
 }
 
@@ -56,7 +68,7 @@ extension Vector where Scalar: Numeric {
         @inlinable
         public func encode(to encoder: any Encoder) throws {
             var container = encoder.unkeyedContainer()
-            for index in 0..<N {
+            for index in components.indices {
                 try container.encode(components[index])
             }
         }
@@ -67,10 +79,10 @@ extension Vector where Scalar: Numeric {
         @inlinable
         public init(from decoder: any Decoder) throws {
             var container = try decoder.unkeyedContainer()
-            if let count = container.count, count != N {
+            guard N >= 0 else {
                 throw DecodingError.dataCorruptedError(
                     in: container,
-                    debugDescription: "Expected exactly \(N) vector components"
+                    debugDescription: "No vector has \(N) components"
                 )
             }
             let components: InlineArray<N, Scalar> = try InlineArray { _ in
@@ -94,14 +106,14 @@ extension Vector: Swift::AdditiveArithmetic where Scalar: Swift::AdditiveArithme
     @inline(always)
     public static func + (lhs: Self, rhs: Self) -> Self {
         var result = lhs
-        for i in 0..<N { result.components[i] += rhs.components[i] }
+        for i in result.components.indices { result.components[i] += rhs.component(i) }
         return result
     }
     @inlinable
     @inline(always)
     public static func - (lhs: Self, rhs: Self) -> Self {
         var result = lhs
-        for i in 0..<N { result.components[i] -= rhs.components[i] }
+        for i in result.components.indices { result.components[i] -= rhs.component(i) }
         return result
     }
 }
@@ -110,7 +122,7 @@ extension Vector: Swift::Equatable where Scalar: Swift::Equatable {
     @inlinable
     @inline(always)
     public static func == (lhs: Self, rhs: Self) -> Bool {
-        for i in 0..<N where lhs.components[i] != rhs.components[i] { return false }
+        for i in lhs.components.indices where lhs.components[i] != rhs.component(i) { return false }
         return true
     }
 }
@@ -119,6 +131,6 @@ extension Vector: Swift::Hashable where Scalar: Swift::Hashable {
     @inlinable
     @inline(always)
     public func hash(into hasher: inout Hasher) {
-        for i in (0..<N) { hasher.combine(components[i]) }
+        for i in components.indices { hasher.combine(components[i]) }
     }
 }

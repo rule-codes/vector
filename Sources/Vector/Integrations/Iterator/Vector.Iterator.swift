@@ -3,9 +3,9 @@
 
     extension Vector {
         @frozen public struct Iterator: Iterator::Iterator.`Protocol` {
-            private let vector: Vector<N, Scalar>
-            private let reverse: Bool
-            private var position: Int = 0
+            @usableFromInline internal let vector: Vector<N, Scalar>
+            @usableFromInline internal let reverse: Bool
+            @usableFromInline internal var position: Int = 0
 
             internal init(_ vector: Vector<N, Scalar>, reverse: Bool) {
                 self.vector = vector
@@ -18,11 +18,12 @@
         public typealias Element = Scalar
         public typealias Failure = Never
 
+        @inlinable
         public mutating func next() -> Scalar? {
             guard position < N else { return nil }
-            let index = reverse ? N - 1 - position : position
+            let index = reverse ? N &- 1 &- position : position
             position += 1
-            return vector.components[index]
+            return vector.component(index)
         }
     }
 #endif

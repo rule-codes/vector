@@ -48,5 +48,23 @@ extension `Vector unit Tests` {
             #expect(Unit.z.normal(with: .z) == Unit.y.negated)
             #expect(Unit.x.normal(with: .x) == Unit.z.negated)
         }
+
+        @Test func `The axis least along two parallel units is the third where that component is the smallest`() throws {
+            let slanted = try Vector<3, Double>(x: 3, y: 4, z: 0).unit
+            #expect(try slanted.normal(with: slanted) == Vector<3, Double>(x: -4, y: 3, z: 0).unit)
+        }
+
+        @Test func `Two vectors without a direction, called units unchecked, have the zero vector as normal`() {
+            let none = Unit(_unchecked: .zero)
+            #expect(none.normal(with: none).vector == .zero)
+        }
+
+        @Test func `A vector keeps its components while its squared length is within eight roundings a component`() throws {
+            let rounding = 24 * Double.ulpOfOne
+            let within = Vector<3, Double>(x: (1 + rounding / 2).squareRoot(), y: 0, z: 0)
+            #expect(try Unit(within).vector == within)
+            let past = Vector<3, Double>(x: (1 + 2 * rounding).squareRoot(), y: 0, z: 0)
+            #expect(try Unit(past) == .x)
+        }
     }
 }

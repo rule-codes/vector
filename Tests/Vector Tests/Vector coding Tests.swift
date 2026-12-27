@@ -37,6 +37,14 @@ extension `Vector coding Tests` {
         }
 
         @Test
+        func `A vector of a negative dimension is refused, for none exists`() {
+            typealias Negative = Vector<-1, Int>
+            #expect(throws: DecodingError.self) {
+                try JSONDecoder().decode(Negative.self, from: Data("[]".utf8))
+            }
+        }
+
+        @Test
         func `Encoding does not require a decodable scalar`() throws {
             struct Value: Encodable { let text: String }
             let data = try JSONEncoder().encode(Vector<1, Value>(repeating: Value(text: "a")))

@@ -17,6 +17,13 @@ extension `Vector components Tests` {
             #expect(plane == Vector<2, Int>([2, 3]))
         }
 
+        @Test func `vectors that differ in one component, whichever it is, are not equal`() {
+            let vector = Vector<3, Int>(x: 1, y: 2, z: 3)
+            #expect(vector != Vector(x: 0, y: 2, z: 3))
+            #expect(vector != Vector(x: 1, y: 0, z: 3))
+            #expect(vector != Vector(x: 1, y: 2, z: 0))
+        }
+
         @Test func `equal vectors and equal unit vectors collapse in a set`() {
             let vectors: Set = [Vector<2, Double>(x: 1, y: 2), Vector<2, Double>(x: 1, y: 2), Vector<2, Double>(x: 2, y: 1)]
             #expect(vectors.count == 2)

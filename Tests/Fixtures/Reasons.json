@@ -103,5 +103,54 @@
     "claim": "precondition",
     "reason": "The condition is that of the scalar's own operator, which Numeric and AdditiveArithmetic let neither fail nor return nothing: a dot product stops where the product of two components does not fit an integer scalar. Vector overflow Tests hold the first value that stops.",
     "writer": 9685
+  },
+  {
+    "place": "Sources/Vector/Vector where Scalar is FloatingPoint.swift length call",
+    "digest": "b4e38f41b3866abd-3bae70bc2835383f",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, whose sums, products and negation round and never trap; dot(_:) of this package does nothing else that can stop.",
+    "writer": 9685
+  },
+  {
+    "place": "Sources/Vector/Vector.Unit.swift init call",
+    "digest": "3f93a2fb755e7b84-63542521b31c5d3f",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, whose sums, products and negation round and never trap; dot(_:) of this package does nothing else that can stop.",
+    "writer": 9685
+  },
+  {
+    "place": "Sources/Vector/Vector.Unit.swift negated call",
+    "digest": "084084fc10b5fc3c-550e904990e74576",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, whose sums, products and negation round and never trap; the prefix minus of this package does nothing else that can stop.",
+    "writer": 9685
+  },
+  {
+    "place": "Sources/Vector/Vector.Unit.swift dot call",
+    "digest": "1d45aa3d3871a057-993a38f4be7ab540",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, whose sums, products and negation round and never trap; dot(_:) of this package does nothing else that can stop.",
+    "writer": 9685
+  },
+  {
+    "place": "Sources/Vector/Vector.Unit.swift cross call",
+    "digest": "97991d8689424aa7-dd9fb204ab847278",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, whose sums, products and negation round and never trap; cross(_:) of this package does nothing else that can stop.",
+    "writer": 9685
+  },
+  {
+    "place": "Sources/Vector/Vector.Unit.swift normal call",
+    "digest": "0c20a5019708c116-70d242948a1c5a8a",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, whose sums, products and negation round and never trap; cross(_:) of this package does nothing else that can stop.",
+    "writer": 9685
+  },
+  {
+    "place": "Sources/Vector/Vector.Unit.swift normal call",
+    "digest": "f4a7412f5b82233c-70d242948a1c5a8a",
+    "claim": "safe",
+    "reason": "Scalar is a FloatingPoint type in this declaration, whose sums, products and negation round and never trap; cross(_:) of this package does nothing else that can stop.",
+    "writer": 9685
   }
 ]

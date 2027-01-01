@@ -1,3 +1,4 @@
+import Standard_Library_Extensions_Test_Support
 import Testing
 import Vector
 
@@ -17,25 +18,25 @@ import Vector
     }
 
     #if os(macOS) || os(Linux) || os(Windows)
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `A sum and a difference stop`() async {
             await #expect(processExitsWith: .failure) { #expect(Vector<1, Int8>(x: 127) + Vector(x: 1) == .zero) }
             await #expect(processExitsWith: .failure) { #expect(Vector<1, Int8>(x: -128) - Vector(x: 1) == .zero) }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `A negation and a multiple stop`() async {
             await #expect(processExitsWith: .failure) { #expect(-Vector<1, Int8>(x: -128) == .zero) }
             await #expect(processExitsWith: .failure) { #expect(Vector<1, Int8>(x: 64).scaled(by: 2) == .zero) }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `A dot product stops at a product and at a sum`() async {
             await #expect(processExitsWith: .failure) { #expect(Vector<1, Int8>(x: 64).dot(Vector(x: 2)) == .zero) }
             await #expect(processExitsWith: .failure) { #expect(Vector<2, Int8>(x: 64, y: 64).dot(Vector(x: 1, y: 1)) == .zero) }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `A cross product stops at a difference`() async {
             await #expect(processExitsWith: .failure) {
                 #expect(Vector<3, Int8>(x: 0, y: 8, z: 8).cross(Vector(x: 0, y: -8, z: 8)) == .zero)

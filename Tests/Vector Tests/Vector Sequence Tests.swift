@@ -36,7 +36,7 @@
             @Test
             func `Sequence count where derives Cardinal from Vector`() {
                 let count = Self.sequenceCount(Vector<8, Int>(InlineArray { $0 + 0 })) { $0.isMultiple(of: 2) }
-                #expect(count == Cardinal(UInt(4)))
+                #expect(count == Cardinal(4))
             }
 
             @Test
